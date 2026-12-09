@@ -1,0 +1,6 @@
+{
+  "batch_size": 1000,
+  "ms_per_batch": 38,
+  "commits_per_second": 26483,
+  "workers": 1
+}
