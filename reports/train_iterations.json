@@ -4,9 +4,9 @@
   "iterations": [
     {
       "name": "iter1_logreg_baseline",
-      "run_id": "1966f05228f74cc98615b836a3eb303d",
+      "run_id": "6eb89716a7e347b1ba128bdd63b1e08e",
       "threshold": 0.6499999999999999,
-      "fit_seconds": 0.46,
+      "fit_seconds": 0.49,
       "roc_auc": 0.873,
       "pr_auc": 0.8074,
       "precision": 0.708,
@@ -19,9 +19,9 @@
     },
     {
       "name": "iter2_gradient_boosting",
-      "run_id": "045c40d3d1054e78b055fa3b218ec8cc",
+      "run_id": "2726d6799c9242e4bab530f0654d9b0c",
       "threshold": 0.6499999999999999,
-      "fit_seconds": 3.7,
+      "fit_seconds": 3.29,
       "roc_auc": 0.8954,
       "pr_auc": 0.855,
       "precision": 0.757,
@@ -34,9 +34,9 @@
     },
     {
       "name": "iter3_gradient_boosting_tuned",
-      "run_id": "f65f978371c5437c939f5a93b3acb7cc",
+      "run_id": "75b9a801cc3643c98846051c685b567b",
       "threshold": 0.61,
-      "fit_seconds": 4.7,
+      "fit_seconds": 4.68,
       "roc_auc": 0.8949,
       "pr_auc": 0.8552,
       "precision": 0.7388,

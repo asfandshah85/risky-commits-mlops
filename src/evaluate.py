@@ -100,7 +100,7 @@ def plots(test, pred, fair, fair_before=None):
         ax.barh([y + 0.2 for y in range(len(f))], b.values, height=0.4, color="#C0392B", label="Single threshold (gate failed)")
         ax.barh([y - 0.2 for y in range(len(f))], f["recall"], height=0.4, color="#2E8B57", label="Per-project thresholds (gate passed)")
         ax.set_yticks(range(len(f)), f["project"])
-        ax.legend(fontsize=8, loc="lower right")
+        ax.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=2, frameon=False)
     else:
         ax.barh(f["project"], f["recall"], color="#2E8B57")
     ax.set_xlim(0, 1)

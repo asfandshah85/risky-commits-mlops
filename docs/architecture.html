@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  body{margin:0;background:#fff;font-family:Calibri,Arial,sans-serif}
+  svg text{font-family:Calibri,Arial,sans-serif}
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#46596B"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E8B57"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0392B"/></marker>
+    <style>
+      .lane{fill:#F3F6F9;stroke:none}
+      .lt{font-size:15px;font-weight:700;fill:#5B7083;letter-spacing:1.5px}
+      .b{fill:#fff;stroke:#9FB0C0;stroke-width:1.5}
+      .k{fill:#16324F;stroke:#16324F}
+      .gr{fill:#E8F4ED;stroke:#2E8B57;stroke-width:1.8}
+      .rd{fill:#FBECEA;stroke:#C0392B;stroke-width:1.8}
+      .h{font-size:17px;font-weight:700;fill:#16324F}
+      .hw{font-size:17px;font-weight:700;fill:#fff}
+      .s{font-size:13.5px;fill:#3D4B57}
+      .sw{font-size:13.5px;fill:#D6E2EE}
+      .e{stroke:#46596B;stroke-width:1.8;fill:none;marker-end:url(#a)}
+      .eg{stroke:#2E8B57;stroke-width:2.2;fill:none;marker-end:url(#g)}
+      .er{stroke:#C0392B;stroke-width:2.2;fill:none;marker-end:url(#r);stroke-dasharray:7 5}
+      .lbl{font-size:12.5px;fill:#46596B;font-style:italic}
+    </style>
+  </defs>
+
+  <!-- lanes -->
+  <rect class="lane" x="20" y="20" width="1560" height="190" rx="14"/>
+  <text class="lt" x="1560" y="48" text-anchor="end">1  DATA PIPELINE (DVC)</text>
+  <rect class="lane" x="20" y="225" width="1560" height="200" rx="14"/>
+  <text class="lt" x="1560" y="253" text-anchor="end">2  MODEL DEVELOPMENT + TESTING (MLflow)</text>
+  <rect class="lane" x="20" y="440" width="1560" height="200" rx="14"/>
+  <text class="lt" x="1560" y="468" text-anchor="end">3  CI/CD + DEPLOYMENT (GitHub Actions, Docker)</text>
+  <rect class="lane" x="20" y="655" width="1560" height="225" rx="14"/>
+  <text class="lt" x="1560" y="683" text-anchor="end">4  MONITORING, RETRAINING + GOVERNANCE</text>
+
+  <!-- lane 1 -->
+  <rect class="b" x="40" y="70" width="270" height="118" rx="10"/>
+  <text class="h" x="58" y="100">ApacheJIT source</text>
+  <text class="s" x="58" y="124">106,674 commits, 15 projects</text>
+  <text class="s" x="58" y="144">GitHub / Zenodo, CC BY 4.0</text>
+  <text class="s" x="58" y="164">dvc import-url (md5 98e1027…)</text>
+
+  <rect class="b" x="380" y="70" width="330" height="118" rx="10"/>
+  <text class="h" x="398" y="100">prepare: validate + clean</text>
+  <text class="s" x="398" y="124">schema, duplicates, negatives,</text>
+  <text class="s" x="398" y="144">impossible entropy, missing values</text>
+  <text class="s" x="398" y="164">fix 1,314 years, drop hadoop labels</text>
+
+  <rect class="b" x="780" y="70" width="330" height="118" rx="10"/>
+  <text class="h" x="798" y="100">Time-based split</text>
+  <text class="s" x="798" y="124">train 2003-15 · valid 2016 · test 2017</text>
+  <text class="s" x="798" y="144">production batches 2018, 2019</text>
+  <text class="s" x="798" y="164">94,710 clean rows</text>
+
+  <rect class="b" x="1180" y="70" width="380" height="118" rx="10"/>
+  <text class="h" x="1198" y="100">Versioned &amp; reproducible</text>
+  <text class="s" x="1198" y="124">dvc.yaml: 6 stages, params.yaml</text>
+  <text class="s" x="1198" y="144">dvc.lock pins every input/output hash</text>
+  <text class="s" x="1198" y="164">remote: local / Azure Blob / S3</text>
+
+  <path class="e" d="M310,129 L376,129"/>
+  <path class="e" d="M710,129 L776,129"/>
+  <path class="e" d="M1110,129 L1176,129"/>
+
+  <!-- lane 2 -->
+  <rect class="b" x="40" y="275" width="330" height="130" rx="10"/>
+  <text class="h" x="58" y="305">train: 3 iterations</text>
+  <text class="s" x="58" y="329">1 logistic regression (baseline)</text>
+  <text class="s" x="58" y="349">2 gradient boosting</text>
+  <text class="s" x="58" y="369">3 tuned gradient boosting</text>
+  <text class="s" x="58" y="389">auto-select best PR-AUC on 2016</text>
+
+  <rect class="k" x="440" y="275" width="300" height="130" rx="10"/>
+  <text class="hw" x="458" y="305">MLflow tracking</text>
+  <text class="sw" x="458" y="329">params, metrics, PR curves</text>
+  <text class="sw" x="458" y="349">dataset + git commit + DVC hash</text>
+  <text class="sw" x="458" y="369">model artefact per run</text>
+  <text class="sw" x="458" y="389">SQLite store (swappable URI)</text>
+
+  <rect class="gr" x="810" y="275" width="380" height="130" rx="10"/>
+  <text class="h" x="828" y="305">evaluate: quality gate (test 2017)</text>
+  <text class="s" x="828" y="329">min PR-AUC / ROC-AUC / recall</text>
+  <text class="s" x="828" y="349">no regression vs champion</text>
+  <text class="s" x="828" y="369">fairness: recall gap per project</text>
+  <text class="s" x="828" y="389">fail → per-project thresholds → retest</text>
+
+  <rect class="k" x="1260" y="275" width="300" height="130" rx="10"/>
+  <text class="hw" x="1278" y="305">MLflow Model Registry</text>
+  <text class="sw" x="1278" y="329">versions tagged gate=passed</text>
+  <text class="sw" x="1278" y="349">alias @champion</text>
+  <text class="sw" x="1278" y="369">models/champion + meta.json</text>
+  <text class="sw" x="1278" y="389">audit log of promotions</text>
+
+  <path class="e" d="M370,340 L436,340"/>
+  <path class="e" d="M740,340 L806,340"/>
+  <path class="eg" d="M1190,340 L1256,340"/>
+  <text class="lbl" x="1196" y="330">pass</text>
+  <path class="e" d="M945,188 L945,217 L205,217 L205,271"/>
+
+  <!-- lane 3 -->
+  <rect class="b" x="40" y="490" width="290" height="130" rx="10"/>
+  <text class="h" x="58" y="520">GitHub Actions: ci-cd</text>
+  <text class="s" x="58" y="544">1 lint + 21 unit/API tests</text>
+  <text class="s" x="58" y="564">2 dvc repro + gate (--strict)</text>
+  <text class="s" x="58" y="584">3 model tests on champion</text>
+  <text class="s" x="58" y="604">4 build · smoke test · push</text>
+
+  <rect class="b" x="400" y="490" width="280" height="130" rx="10"/>
+  <text class="h" x="418" y="520">Docker image</text>
+  <text class="s" x="418" y="544">python:3.13-slim, non-root</text>
+  <text class="s" x="418" y="564">pinned sklearn = training</text>
+  <text class="s" x="418" y="584">healthcheck · GHCR registry</text>
+  <text class="s" x="418" y="604">same image everywhere</text>
+
+  <rect class="gr" x="750" y="490" width="420" height="130" rx="10"/>
+  <text class="h" x="768" y="520">Serving: nginx load balancer → N replicas</text>
+  <text class="s" x="768" y="544">FastAPI: /predict, /predict/batch, /model</text>
+  <text class="s" x="768" y="564">/metrics (Prometheus) · /reload · /health</text>
+  <text class="s" x="768" y="584">stateless → docker compose --scale api=N</text>
+  <text class="s" x="768" y="604">or Azure Container Apps (0..N replicas)</text>
+
+  <rect class="b" x="1240" y="490" width="320" height="130" rx="10"/>
+  <text class="h" x="1258" y="520">Consumers</text>
+  <text class="s" x="1258" y="544">PR check in a CI pipeline</text>
+  <text class="s" x="1258" y="564">→ risk score, flag_for_review</text>
+  <text class="s" x="1258" y="584">reviewers prioritise risky commits</text>
+  <text class="s" x="1258" y="604">batch scoring: 25k commits/s</text>
+
+  <path class="e" d="M330,555 L396,555"/>
+  <path class="e" d="M680,555 L746,555"/>
+  <path class="e" d="M1236,555 L1174,555"/>
+  <text class="lbl" x="1180" y="545">POST</text>
+  <path class="eg" d="M1330,405 L1330,432 L535,432 L535,486"/>
+  <text class="lbl" x="546" y="478">champion baked into image</text>
+
+  <!-- lane 4 -->
+  <rect class="b" x="40" y="705" width="330" height="155" rx="10"/>
+  <text class="h" x="58" y="735">Inputs to monitoring</text>
+  <text class="s" x="58" y="759">prediction log (every API call)</text>
+  <text class="s" x="58" y="779">new labelled batches (2018, 2019)</text>
+  <text class="s" x="58" y="799">reference = champion's train window</text>
+  <text class="s" x="58" y="819">weekly schedule (monitor.yml)</text>
+
+  <rect class="rd" x="440" y="705" width="360" height="155" rx="10"/>
+  <text class="h" x="458" y="735">monitor: drift + performance</text>
+  <text class="s" x="458" y="759">PSI per feature, prediction PSI</text>
+  <text class="s" x="458" y="779">PR-AUC drop vs baseline</text>
+  <text class="s" x="458" y="799">label maturity (label latency)</text>
+  <text class="s" x="458" y="819">→ RETRAIN / HOLD / BLOCKED</text>
+
+  <rect class="rd" x="870" y="705" width="330" height="155" rx="10"/>
+  <text class="h" x="888" y="735">retrain: champion vs challenger</text>
+  <text class="s" x="888" y="759">expanding window, same config</text>
+  <text class="s" x="888" y="779">compared on unseen new batch</text>
+  <text class="s" x="888" y="799">must win AND pass the same gate</text>
+  <text class="s" x="888" y="819">→ new registry version</text>
+
+  <rect class="b" x="1270" y="705" width="290" height="155" rx="10"/>
+  <text class="h" x="1288" y="735">Governance</text>
+  <text class="s" x="1288" y="759">model card rebuilt every run</text>
+  <text class="s" x="1288" y="779">lineage: git + DVC + MLflow ids</text>
+  <text class="s" x="1288" y="799">fairness report per project</text>
+  <text class="s" x="1288" y="819">PR = human approves new champion</text>
+
+  <path class="e" d="M370,782 L436,782"/>
+  <path class="er" d="M800,782 L866,782"/>
+  <path class="e" d="M1200,782 L1266,782"/>
+  <path class="e" d="M960,620 L960,647 L205,647 L205,701"/>
+  <text class="lbl" x="216" y="690">prediction logs</text>
+  <path class="er" d="M1035,705 L1035,647 L1572,647 L1572,340 L1564,340"/>
+  <text class="lbl" x="1560" y="640" text-anchor="end">promote new champion</text>
+</svg></body></html>

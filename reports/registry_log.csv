@@ -1,3 +1,3 @@
 promoted_at,model,run_id,registry_version,evaluated_on,pr_auc,recall,reason
-2026-12-09T02:43:17+00:00,iter3_gradient_boosting_tuned,f65f978371c5437c939f5a93b3acb7cc,1,test_2017,0.8366,0.7946,passed quality gate (per-project thresholds)
-2026-12-09T02:43:34+00:00,iter3_gradient_boosting_tuned+retrain_2018,2b20c353195d4eb78d560e1d7033daac,2,batch_2018,0.7922,0.763,"automatic retrain: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050"
+2026-12-09T02:47:00+00:00,iter3_gradient_boosting_tuned,75b9a801cc3643c98846051c685b567b,1,test_2017,0.8366,0.7946,passed quality gate (per-project thresholds)
+2026-12-09T02:47:16+00:00,iter3_gradient_boosting_tuned+retrain_2018,701d34f71bd644fd9cee42e65b600240,2,batch_2018,0.7922,0.763,"automatic retrain: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050"

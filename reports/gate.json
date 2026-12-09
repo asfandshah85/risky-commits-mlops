@@ -239,7 +239,7 @@
   ],
   "promoted": {
     "name": "iter3_gradient_boosting_tuned",
-    "run_id": "f65f978371c5437c939f5a93b3acb7cc",
+    "run_id": "75b9a801cc3643c98846051c685b567b",
     "threshold": 0.61,
     "per_project_thresholds": true,
     "test_metrics": {
@@ -258,7 +258,7 @@
       2003,
       2015
     ],
-    "promoted_at": "2026-12-09T02:43:17+00:00",
+    "promoted_at": "2026-12-09T02:47:00+00:00",
     "reason": "passed quality gate (per-project thresholds)",
     "registry_version": 1
   }
