@@ -1,6 +1,6 @@
 {
   "name": "iter3_gradient_boosting_tuned+retrain_2018",
-  "run_id": "acd061bd579a4e939fe7c6a3ef7a2767",
+  "run_id": "2b20c353195d4eb78d560e1d7033daac",
   "threshold": 0.74,
   "per_project_thresholds": true,
   "test_metrics": {
@@ -19,7 +19,7 @@
     2003,
     2016
   ],
-  "promoted_at": "2026-12-09T02:41:14+00:00",
+  "promoted_at": "2026-12-09T02:43:34+00:00",
   "reason": "automatic retrain: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050",
   "registry_version": 2
 }

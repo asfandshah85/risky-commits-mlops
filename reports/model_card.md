@@ -1,13 +1,13 @@
 # Model card: risky-commit-classifier
-_Generated 2026-12-09 02:41 UTC by `src/model_card.py`._
+_Generated 2026-12-09 02:43 UTC by `src/model_card.py`._
 
 ## Intended use
 Scores each commit/pull request for the risk of introducing a bug, so CI/CD can route risky changes to extra review or testing before merge. It supports reviewers; it must not block merges on its own or be used to rate individual developers.
 
 ## Current champion
-- Model: `iter3_gradient_boosting_tuned+retrain_2018` (MLflow run `acd061bd579a4e939fe7c6a3ef7a2767`, registry version 2)
+- Model: `iter3_gradient_boosting_tuned+retrain_2018` (MLflow run `2b20c353195d4eb78d560e1d7033daac`, registry version 2)
 - Decision rule: global threshold 0.74 with per-project thresholds
-- Promoted: 2026-12-09T02:41:14+00:00 - automatic retrain: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050
+- Promoted: 2026-12-09T02:43:34+00:00 - automatic retrain: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050
 - Evaluated on `batch_2018`: PR-AUC 0.7922, ROC-AUC 0.8748, recall 0.763, precision 0.5395, F1 0.6321
 
 ## Data and lineage
@@ -61,8 +61,8 @@ Selected automatically by `pr_auc`: **iter3_gradient_boosting_tuned**.
 ## Promotion audit log
 | promoted_at               | model                                      | run_id                           |   registry_version | evaluated_on   |   pr_auc |   recall | reason                                                                                         |
 |:--------------------------|:-------------------------------------------|:---------------------------------|-------------------:|:---------------|---------:|---------:|:-----------------------------------------------------------------------------------------------|
-| 2026-12-09T02:40:58+00:00 | iter3_gradient_boosting_tuned              | 938528d4068d42d5b33b5552ee50a234 |                  1 | test_2017      |   0.8366 |   0.7946 | passed quality gate (per-project thresholds)                                                   |
-| 2026-12-09T02:41:14+00:00 | iter3_gradient_boosting_tuned+retrain_2018 | acd061bd579a4e939fe7c6a3ef7a2767 |                  2 | batch_2018     |   0.7922 |   0.763  | automatic retrain: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050 |
+| 2026-12-09T02:43:17+00:00 | iter3_gradient_boosting_tuned              | f65f978371c5437c939f5a93b3acb7cc |                  1 | test_2017      |   0.8366 |   0.7946 | passed quality gate (per-project thresholds)                                                   |
+| 2026-12-09T02:43:34+00:00 | iter3_gradient_boosting_tuned+retrain_2018 | 2b20c353195d4eb78d560e1d7033daac |                  2 | batch_2018     |   0.7922 |   0.763  | automatic retrain: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050 |
 
 ## Known limitations
 - Labels come from the SZZ algorithm, which is noisy and biased towards large commits.
