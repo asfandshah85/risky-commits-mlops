@@ -1,0 +1,161 @@
+[
+  {
+    "champion": "iter3_gradient_boosting_tuned",
+    "version": 1,
+    "reference_years": [
+      2003,
+      2015
+    ],
+    "batches": [
+      {
+        "batch": "batch_2018",
+        "rows": 7046,
+        "feature_psi": {
+          "la": 0.0334,
+          "ld": 0.0174,
+          "nf": 0.0292,
+          "nd": 0.0296,
+          "ns": 0.0126,
+          "ent": 0.0291,
+          "ndev": 0.2841,
+          "age": 0.1865,
+          "nuc": 0.0527,
+          "aexp": 0.2654,
+          "arexp": 0.42,
+          "asexp": 0.1826,
+          "fix": 0.0054
+        },
+        "drifted_features": [
+          "ndev",
+          "aexp",
+          "arexp"
+        ],
+        "prediction_psi": 0.042,
+        "mean_risk_score": 0.4523,
+        "pr_auc": 0.7863,
+        "roc_auc": 0.8711,
+        "bug_rate": 0.2755,
+        "label_maturity": 0.868,
+        "pr_auc_drop": 0.0503,
+        "retrain_recommended": true,
+        "labels_mature": true,
+        "retrain_allowed": true,
+        "decision": "RETRAIN: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050"
+      },
+      {
+        "batch": "batch_2019",
+        "rows": 8763,
+        "feature_psi": {
+          "la": 0.0246,
+          "ld": 0.0252,
+          "nf": 0.0229,
+          "nd": 0.0225,
+          "ns": 0.0042,
+          "ent": 0.0352,
+          "ndev": 0.1163,
+          "age": 0.0956,
+          "nuc": 0.0681,
+          "aexp": 0.6689,
+          "arexp": 1.2971,
+          "asexp": 0.2757,
+          "fix": 0.0538
+        },
+        "drifted_features": [
+          "aexp",
+          "arexp",
+          "asexp"
+        ],
+        "prediction_psi": 0.0912,
+        "mean_risk_score": 0.3421,
+        "pr_auc": 0.542,
+        "roc_auc": 0.8547,
+        "bug_rate": 0.1182,
+        "label_maturity": 0.372,
+        "pr_auc_drop": 0.2946,
+        "retrain_recommended": true,
+        "labels_mature": false,
+        "retrain_allowed": false,
+        "decision": "HOLD: data drift (3 features PSI>0.2, prediction PSI 0.0912); PR-AUC dropped 0.295; BLOCKED: labels immature (bug rate only 37% of training)"
+      }
+    ]
+  },
+  {
+    "champion": "iter3_gradient_boosting_tuned+retrain_2018",
+    "version": 2,
+    "reference_years": [
+      2003,
+      2016
+    ],
+    "batches": [
+      {
+        "batch": "batch_2018",
+        "rows": 7046,
+        "feature_psi": {
+          "la": 0.0278,
+          "ld": 0.0152,
+          "nf": 0.0248,
+          "nd": 0.0244,
+          "ns": 0.0104,
+          "ent": 0.0244,
+          "ndev": 0.2293,
+          "age": 0.1564,
+          "nuc": 0.0462,
+          "aexp": 0.1969,
+          "arexp": 0.3415,
+          "asexp": 0.1525,
+          "fix": 0.0031
+        },
+        "drifted_features": [
+          "ndev",
+          "arexp"
+        ],
+        "prediction_psi": 0.0315,
+        "mean_risk_score": 0.4394,
+        "pr_auc": 0.7922,
+        "roc_auc": 0.8748,
+        "bug_rate": 0.2755,
+        "label_maturity": 0.86,
+        "pr_auc_drop": 0.0,
+        "retrain_recommended": false,
+        "labels_mature": true,
+        "retrain_allowed": false,
+        "decision": "HOLD: stable"
+      },
+      {
+        "batch": "batch_2019",
+        "rows": 8763,
+        "feature_psi": {
+          "la": 0.0225,
+          "ld": 0.0217,
+          "nf": 0.0189,
+          "nd": 0.0183,
+          "ns": 0.003,
+          "ent": 0.0302,
+          "ndev": 0.0843,
+          "age": 0.0758,
+          "nuc": 0.0666,
+          "aexp": 0.6182,
+          "arexp": 1.2226,
+          "asexp": 0.2419,
+          "fix": 0.0622
+        },
+        "drifted_features": [
+          "aexp",
+          "arexp",
+          "asexp"
+        ],
+        "prediction_psi": 0.0949,
+        "mean_risk_score": 0.3317,
+        "pr_auc": 0.5504,
+        "roc_auc": 0.86,
+        "bug_rate": 0.1182,
+        "label_maturity": 0.369,
+        "pr_auc_drop": 0.2418,
+        "retrain_recommended": true,
+        "labels_mature": false,
+        "retrain_allowed": false,
+        "decision": "HOLD: data drift (3 features PSI>0.2, prediction PSI 0.0949); PR-AUC dropped 0.242; BLOCKED: labels immature (bug rate only 37% of training)"
+      }
+    ]
+  }
+]

@@ -90,10 +90,8 @@ def main():
         for c in checks:
             print(f"   [{'PASS' if c['passed'] else 'FAIL'}] {c['check']}  value={c['value']} limit={c['limit']}")
         if passed:
-            (MODELS / "candidate").mkdir(exist_ok=True)
-            joblib.dump(challenger, MODELS / "candidate" / "model.joblib")
             promote(challenger, ch_m, f"automatic retrain: {b['decision'].split(':', 1)[1].strip()[:80]}",
-                    evaluated_on=b["batch"])
+                    evaluated_on=b["batch"], train_years=[int(fit["year"].min()), year - 2])
             print("   -> challenger promoted to champion")
         else:
             print("   -> champion kept")

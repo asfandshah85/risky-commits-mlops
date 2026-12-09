@@ -1,14 +1,14 @@
 # Model card: risky-commit-classifier
-_Generated 2026-12-09 02:38 UTC by `src/model_card.py`._
+_Generated 2026-12-09 02:41 UTC by `src/model_card.py`._
 
 ## Intended use
 Scores each commit/pull request for the risk of introducing a bug, so CI/CD can route risky changes to extra review or testing before merge. It supports reviewers; it must not block merges on its own or be used to rate individual developers.
 
 ## Current champion
-- Model: `iter3_gradient_boosting_tuned` (MLflow run `d6f10e7eb5c54d32ad20bd4ee6844ad3`, registry version 3)
-- Decision rule: global threshold 0.61 with per-project thresholds
-- Promoted: 2026-12-09T02:38:24+00:00 - passed quality gate (per-project thresholds)
-- Evaluated on `test_2017`: PR-AUC 0.8366, ROC-AUC 0.8907, recall 0.7946, precision 0.5825, F1 0.6722
+- Model: `iter3_gradient_boosting_tuned+retrain_2018` (MLflow run `acd061bd579a4e939fe7c6a3ef7a2767`, registry version 2)
+- Decision rule: global threshold 0.74 with per-project thresholds
+- Promoted: 2026-12-09T02:41:14+00:00 - automatic retrain: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050
+- Evaluated on `batch_2018`: PR-AUC 0.7922, ROC-AUC 0.8748, recall 0.763, precision 0.5395, F1 0.6321
 
 ## Data and lineage
 - Source: ApacheJIT (Keshavarz & Nagappan, MSR 2022), CC BY 4.0, versioned with DVC.
@@ -29,8 +29,8 @@ Scores each commit/pull request for the risk of introducing a bug, so CI/CD can 
 Selected automatically by `pr_auc`: **iter3_gradient_boosting_tuned**.
 
 ## Quality gate (test 2017)
-- single global threshold: FAILED - PR-AUC >= min ok; ROC-AUC >= min ok; Recall >= min ok; No regression vs champion (pr_auc) ok; No regression vs champion (roc_auc) ok; No regression vs champion (f1) ok; Fairness: worst project recall gap (camel) FAIL
-- per-project thresholds: PASSED - PR-AUC >= min ok; ROC-AUC >= min ok; Recall >= min ok; No regression vs champion (pr_auc) ok; No regression vs champion (roc_auc) ok; No regression vs champion (f1) ok; Fairness: worst project recall gap (groovy) ok
+- single global threshold: FAILED - PR-AUC >= min ok; ROC-AUC >= min ok; Recall >= min ok; Fairness: worst project recall gap (camel) FAIL
+- per-project thresholds: PASSED - PR-AUC >= min ok; ROC-AUC >= min ok; Recall >= min ok; Fairness: worst project recall gap (groovy) ok
 
 ### Fairness across projects
 | Project | Rows | Bug rate | Recall | False alarm rate |
@@ -51,19 +51,18 @@ Selected automatically by `pr_auc`: **iter3_gradient_boosting_tuned**.
 | hadoop-mapreduce | 8 | 0.625 | 1.0 | 0.667 |
 
 ## Monitoring
-- batch_2018: RETRAIN: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050
-- batch_2019: HOLD: data drift (3 features PSI>0.2, prediction PSI 0.0912); PR-AUC dropped 0.295; BLOCKED: labels immature (bug rate only 37% of training)
+- batch_2018: HOLD: stable
+- batch_2019: HOLD: data drift (3 features PSI>0.2, prediction PSI 0.0949); PR-AUC dropped 0.242; BLOCKED: labels immature (bug rate only 37% of training)
 
 ## Retraining
-- batch_2018: promoted (PR-AUC 0.7863 -> 0.7922)
-- batch_2019: skipped - HOLD: data drift (3 features PSI>0.2, prediction PSI 0.0912); PR-AUC dropped 0.295; BLOCKED: labels immature (bug rate only 37% of training)
+- batch_2018: skipped - HOLD: stable
+- batch_2019: skipped - HOLD: data drift (3 features PSI>0.2, prediction PSI 0.0949); PR-AUC dropped 0.242; BLOCKED: labels immature (bug rate only 37% of training)
 
 ## Promotion audit log
 | promoted_at               | model                                      | run_id                           |   registry_version | evaluated_on   |   pr_auc |   recall | reason                                                                                         |
 |:--------------------------|:-------------------------------------------|:---------------------------------|-------------------:|:---------------|---------:|---------:|:-----------------------------------------------------------------------------------------------|
-| 2026-12-09T02:37:51+00:00 | iter3_gradient_boosting_tuned              | d6f10e7eb5c54d32ad20bd4ee6844ad3 |                  1 | test_2017      |   0.8366 |   0.7946 | passed quality gate (per-project thresholds)                                                   |
-| 2026-12-09T02:38:08+00:00 | iter3_gradient_boosting_tuned+retrain_2018 | d554040ab8854986b6e92a6cfd7a278d |                  2 | batch_2018     |   0.7922 |   0.763  | automatic retrain: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050 |
-| 2026-12-09T02:38:24+00:00 | iter3_gradient_boosting_tuned              | d6f10e7eb5c54d32ad20bd4ee6844ad3 |                  3 | test_2017      |   0.8366 |   0.7946 | passed quality gate (per-project thresholds)                                                   |
+| 2026-12-09T02:40:58+00:00 | iter3_gradient_boosting_tuned              | 938528d4068d42d5b33b5552ee50a234 |                  1 | test_2017      |   0.8366 |   0.7946 | passed quality gate (per-project thresholds)                                                   |
+| 2026-12-09T02:41:14+00:00 | iter3_gradient_boosting_tuned+retrain_2018 | acd061bd579a4e939fe7c6a3ef7a2767 |                  2 | batch_2018     |   0.7922 |   0.763  | automatic retrain: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050 |
 
 ## Known limitations
 - Labels come from the SZZ algorithm, which is noisy and biased towards large commits.

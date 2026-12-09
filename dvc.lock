@@ -140,13 +140,13 @@ stages:
       nfiles: 5
     - path: models/candidate
       hash: md5
-      md5: 143acc1f28c9b2a76459bf2858b83588.dir
-      size: 1654855
+      md5: 0ee2843bd14c63a02795627b984b745f.dir
+      size: 1654786
       nfiles: 1
     - path: src/evaluate.py
       hash: md5
-      md5: f66eae1da4bdc68b97c2611fc5abab6a
-      size: 10687
+      md5: 2b00bd10a41d05daaf540f46b52f20ef
+      size: 11635
     params:
       params.yaml:
         gate:
@@ -167,8 +167,8 @@ stages:
       size: 64794
     - path: reports/gate.json
       hash: md5
-      md5: be05c5838f547a05f029c5a729521b9b
-      size: 7251
+      md5: 6af4cdc4645367c94e39b3e73bf4b861
+      size: 5753
     - path: reports/metrics.json
       hash: md5
       md5: fadc1cd83a645b96202f49dd118f8e78
@@ -183,13 +183,13 @@ stages:
       nfiles: 5
     - path: models/champion
       hash: md5
-      md5: 2534d3781c45c307e0bd42b1676ce019.dir
-      size: 1655410
+      md5: a3d2bd9efdf8a6057a39eb0f6db43202.dir
+      size: 2246935
       nfiles: 2
     - path: src/monitor.py
       hash: md5
-      md5: 674bab209c6a3cd2ec268bc8125153c6
-      size: 7804
+      md5: 754e562c821286659a231aef84c86992
+      size: 9160
     params:
       params.yaml:
         monitor:
@@ -201,43 +201,43 @@ stages:
     outs:
     - path: reports/figures/drift_psi.png
       hash: md5
-      md5: c8f0018bfe6fc7e862c52da3641368ad
-      size: 101717
+      md5: c38ed792b4cfb9cadba55c518d09be1d
+      size: 104198
     - path: reports/figures/performance_over_time.png
       hash: md5
-      md5: d4ceee5f36bcc6b99521cd7e93c19f48
-      size: 68888
+      md5: f0f1401df445fe2ba0faa16151ecdf31
+      size: 64073
     - path: reports/monitoring.json
       hash: md5
-      md5: 12171c59ae39bba5742f327aaa3e7d6c
-      size: 1866
+      md5: 1ce92b300475411153fa705a0ce7df97
+      size: 1879
   retrain:
     cmd: python -m src.retrain
     deps:
     - path: reports/monitoring.json
       hash: md5
-      md5: 12171c59ae39bba5742f327aaa3e7d6c
-      size: 1866
+      md5: 1ce92b300475411153fa705a0ce7df97
+      size: 1879
     - path: src/retrain.py
       hash: md5
-      md5: 0548da488885eaee1cdf9cbf927b7be8
-      size: 5634
+      md5: e42ea19b6b2672713df4c340980403ad
+      size: 5551
     outs:
     - path: reports/retraining.json
       hash: md5
-      md5: f3b1dc11ffe1bfc6c4c0b0ae40a0d8e5
-      size: 1372
+      md5: 3d718cd9ff2dba5baa645b94f3e66796
+      size: 310
   model_card:
     cmd: python -m src.model_card
     deps:
     - path: reports/gate.json
       hash: md5
-      md5: be05c5838f547a05f029c5a729521b9b
-      size: 7251
+      md5: 6af4cdc4645367c94e39b3e73bf4b861
+      size: 5753
     - path: reports/retraining.json
       hash: md5
-      md5: f3b1dc11ffe1bfc6c4c0b0ae40a0d8e5
-      size: 1372
+      md5: 3d718cd9ff2dba5baa645b94f3e66796
+      size: 310
     - path: src/model_card.py
       hash: md5
       md5: bbf88d8c1e28df1f53a23cdbd4a98198
@@ -245,5 +245,5 @@ stages:
     outs:
     - path: reports/model_card.md
       hash: md5
-      md5: c679360a9b53cb6268c476c3845bf7da
-      size: 5225
+      md5: 75c1eed2bff486ab31f5712ab3d9bf1e
+      size: 4709

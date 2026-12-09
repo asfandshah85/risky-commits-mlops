@@ -12,7 +12,6 @@ CI/CD workflow stops before deployment.
 import argparse
 import csv
 import json
-import shutil
 import sys
 from datetime import datetime, timezone
 
@@ -21,6 +20,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import mlflow
+import mlflow.sklearn
 import pandas as pd
 from mlflow import MlflowClient
 from sklearn.metrics import ConfusionMatrixDisplay
@@ -111,13 +111,15 @@ def plots(test, pred, fair, fair_before=None):
     plt.close(fig)
 
 
-def promote(bundle: dict, test_metrics: dict, reason: str, evaluated_on: str = "test_2017"):
+def promote(bundle: dict, test_metrics: dict, reason: str, evaluated_on: str = "test_2017", train_years=None):
     dst = MODELS / "champion"
     dst.mkdir(exist_ok=True)
-    shutil.copy(MODELS / "candidate" / "model.joblib", dst / "model.joblib")
+    joblib.dump(bundle, dst / "model.joblib")   # the bundle as approved, incl. its decision rule
     meta = {"name": bundle["name"], "run_id": bundle["run_id"], "threshold": bundle["threshold"],
             "per_project_thresholds": bool(bundle.get("use_project_thresholds")),
-            "test_metrics": test_metrics, "evaluated_on": evaluated_on, "promoted_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "test_metrics": test_metrics, "evaluated_on": evaluated_on,
+            "train_years": list(train_years or load_params()["data"]["train_years"]),
+            "promoted_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "reason": reason}
     P = load_params()
     try:
@@ -171,9 +173,20 @@ def main(strict: bool = False):
         passed = all(c["passed"] for c in checks)
         attempts.append({"strategy": "per-project thresholds", "passed": passed, "checks": checks,
                          "test_metrics": cand_m})
-        joblib.dump(cand, MODELS / "candidate" / "model.joblib")
 
-    with mlflow.start_run(run_id=cand["run_id"]):
+    relog = False
+    try:
+        mlflow.MlflowClient().get_run(cand["run_id"])
+        run_ctx = mlflow.start_run(run_id=cand["run_id"])
+    except Exception:
+        relog = True   # tracking store was reset but DVC restored the model from cache
+        mlflow.set_experiment(P["mlflow"]["experiment"])
+        run_ctx = mlflow.start_run(run_name=f"evaluate_{cand['name']}", tags={"source_run_id": cand["run_id"]})
+    with run_ctx as active:
+        cand["run_id"] = active.info.run_id
+        if relog:
+            mlflow.sklearn.log_model(cand["pipeline"], name="model", serialization_format="cloudpickle",
+                                     input_example=test.head(3)[[c for c in test.columns if c not in (TARGET, "commit_id", "year")]])
         mlflow.log_metrics({f"test_{k}": v for k, v in cand_m.items()})
         mlflow.set_tag("gate", "passed" if passed else "failed")
         mlflow.set_tag("decision_rule", attempts[-1]["strategy"])
@@ -194,11 +207,16 @@ def main(strict: bool = False):
         print("  test 2017: " + "  ".join(f"{k}={v}" for k, v in a["test_metrics"].items()))
         for c in a["checks"]:
             print(f"  [{'PASS' if c['passed'] else 'FAIL'}] {c['check']:<48} value={c['value']}  limit={c['limit']}")
-    print("GATE PASSED - candidate promoted to champion" if passed else "GATE FAILED - champion unchanged")
+    hard_fail = any(not c["passed"] and not c["check"].startswith("No regression") for c in checks)
+    if passed:
+        print("GATE PASSED - candidate promoted to champion")
+    elif hard_fail:
+        print("GATE FAILED - candidate rejected, champion unchanged")
+    else:
+        print("NOT PROMOTED - candidate is not better than the current champion, champion unchanged")
     # A candidate that merely fails to beat the champion is not an error (the
     # champion keeps serving). Failing an absolute or fairness check is: in CI
     # (--strict) that stops the workflow before a Docker image is built.
-    hard_fail = any(not c["passed"] and not c["check"].startswith("No regression") for c in checks)
     if strict and hard_fail:
         sys.exit(1)
 

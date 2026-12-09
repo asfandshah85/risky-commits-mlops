@@ -87,29 +87,41 @@ def api_log_batch() -> pd.DataFrame | None:
 def main(include_api_log: bool = False):
     P = load_params()
     M = P["monitor"]
-    reference = pd.read_csv(PROCESSED / "train.csv")
     champ = joblib.load(MODELS / "champion" / "model.joblib")
-    baseline = json.loads((MODELS / "champion" / "meta.json").read_text())["test_metrics"]["pr_auc"]
+    meta = json.loads((MODELS / "champion" / "meta.json").read_text())
+    baseline = meta["test_metrics"]["pr_auc"]
+    # Reference = the data the CURRENT champion was trained on (changes after a retrain)
+    lo, hi = meta.get("train_years", P["data"]["train_years"])
+    everything = pd.concat([pd.read_csv(f) for f in PROCESSED.glob("*.csv")], ignore_index=True)
+    reference = everything[(everything["year"] >= lo) & (everything["year"] <= hi)]
+    print(f"Champion {meta['name']} (trained on {lo}-{hi}); baseline PR-AUC {baseline}")
     ref_scores = predict(champ, reference.sample(min(20000, len(reference)), random_state=0))[0]
 
     results = []
     for y in P["data"]["monitor_batches"]:
+        if y <= hi:            # already part of the champion's training data
+            continue
         batch = pd.read_csv(PROCESSED / f"batch_{y}.csv")
         results.append(check_batch(f"batch_{y}", batch, reference, champ, ref_scores, baseline, M))
     if include_api_log and (live := api_log_batch()) is not None and len(live) >= 30:
         results.append(check_batch("api_live", live, reference, champ, ref_scores, baseline, M))
 
-    (REPORTS / "monitoring.json").write_text(json.dumps({"baseline_test_pr_auc": baseline,
-                                                         "batches": results}, indent=2))
+    hist_file = REPORTS / "monitoring_history.json"
+    history = json.loads(hist_file.read_text()) if hist_file.exists() else []
+    history.append({"champion": meta["name"], "version": meta.get("registry_version"),
+                    "reference_years": [lo, hi], "batches": results})
+    hist_file.write_text(json.dumps(history, indent=2))
+    (REPORTS / "monitoring.json").write_text(json.dumps({"champion": meta["name"], "reference_years": [lo, hi],
+                                                         "baseline_pr_auc": baseline, "batches": results}, indent=2))
     for r in results:
         perf = f"PR-AUC {r['pr_auc']:.3f} (drop {r['pr_auc_drop']:+.3f}), bug rate {r['bug_rate']:.1%}, " \
                f"label maturity {r['label_maturity']:.2f}" if "pr_auc" in r else "no labels"
         print(f"{r['batch']}: {perf}; drifted features {r['drifted_features']}; prediction PSI {r['prediction_psi']}")
         print(f"   -> {r['decision']}")
-    plot(results, reference)
+    plot(results, reference, meta)
 
 
-def plot(results, reference):
+def plot(results, reference, meta):
     psi_df = pd.DataFrame({r["batch"]: r["feature_psi"] for r in results})
     fig, ax = plt.subplots(figsize=(6.5, 4.6))
     im = ax.imshow(psi_df.values, cmap="RdYlGn_r", vmin=0, vmax=0.4, aspect="auto")
@@ -119,17 +131,20 @@ def plot(results, reference):
         for j in range(psi_df.shape[1]):
             ax.text(j, i, f"{psi_df.iat[i, j]:.2f}", ha="center", va="center", fontsize=8)
     fig.colorbar(im, ax=ax, label="PSI (>0.20 = significant drift)")
-    ax.set_title("Feature drift vs training data (PSI)")
+    ax.set_title(f"Feature drift vs champion's training data {meta['train_years'][0]}-{meta['train_years'][1]}"
+                 if "train_years" in meta else "Feature drift vs training data (PSI)", fontsize=10)
     plt.tight_layout()
     fig.savefig(FIGURES / "drift_psi.png", dpi=200)
+    fig.savefig(FIGURES / f"drift_psi_v{meta.get('registry_version', 'x')}.png", dpi=200)
     plt.close(fig)
 
     labelled = [r for r in results if "pr_auc" in r]
     if labelled:
-        meta = json.loads((MODELS / "champion" / "meta.json").read_text())
-        names = ["test_2017"] + [r["batch"] for r in labelled]
-        pr = [meta["test_metrics"]["pr_auc"]] + [r["pr_auc"] for r in labelled]
-        bug = [float(pd.read_csv(PROCESSED / "test.csv")[TARGET].mean())] + [r["bug_rate"] for r in labelled]
+        first = meta.get("evaluated_on", "test_2017")
+        first_df = pd.read_csv(PROCESSED / ("test.csv" if first == "test_2017" else f"{first}.csv"))
+        names = [first] + [r["batch"] for r in labelled if r["batch"] != first]
+        pr = [meta["test_metrics"]["pr_auc"]] + [r["pr_auc"] for r in labelled if r["batch"] != first]
+        bug = [float(first_df[TARGET].mean())] + [r["bug_rate"] for r in labelled if r["batch"] != first]
         fig, ax = plt.subplots(figsize=(6.5, 3.8))
         ax.plot(names, pr, marker="o", color="#16324F", label="Champion PR-AUC")
         ax.plot(names, bug, marker="s", color="#C0392B", label="Observed bug rate")
@@ -142,6 +157,7 @@ def plot(results, reference):
             ax.annotate(f"{v:.2f}", (x, v), textcoords="offset points", xytext=(0, 6), ha="center", fontsize=8)
         plt.tight_layout()
         fig.savefig(FIGURES / "performance_over_time.png", dpi=200)
+        fig.savefig(FIGURES / f"performance_over_time_v{meta.get('registry_version', 'x')}.png", dpi=200)
         plt.close(fig)
 
 

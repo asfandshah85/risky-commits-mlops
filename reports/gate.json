@@ -11,17 +11,7 @@
     "positive_rate_predicted": 0.4353,
     "effort_recall_20": 0.2784
   },
-  "champion_test_metrics": {
-    "roc_auc": 0.8892,
-    "pr_auc": 0.839,
-    "precision": 0.6033,
-    "recall": 0.7553,
-    "f1": 0.6708,
-    "mcc": 0.4973,
-    "brier": 0.1353,
-    "positive_rate_predicted": 0.3995,
-    "effort_recall_20": 0.2898
-  },
+  "champion_test_metrics": null,
   "attempts": [
     {
       "strategy": "single global threshold",
@@ -43,24 +33,6 @@
           "check": "Recall >= min",
           "value": 0.7818,
           "limit": 0.6,
-          "passed": true
-        },
-        {
-          "check": "No regression vs champion (pr_auc)",
-          "value": 0.8366,
-          "limit": 0.829,
-          "passed": true
-        },
-        {
-          "check": "No regression vs champion (roc_auc)",
-          "value": 0.8907,
-          "limit": 0.8792,
-          "passed": true
-        },
-        {
-          "check": "No regression vs champion (f1)",
-          "value": 0.7408,
-          "limit": 0.6608,
           "passed": true
         },
         {
@@ -105,24 +77,6 @@
           "passed": true
         },
         {
-          "check": "No regression vs champion (pr_auc)",
-          "value": 0.8366,
-          "limit": 0.829,
-          "passed": true
-        },
-        {
-          "check": "No regression vs champion (roc_auc)",
-          "value": 0.8907,
-          "limit": 0.8792,
-          "passed": true
-        },
-        {
-          "check": "No regression vs champion (f1)",
-          "value": 0.6722,
-          "limit": 0.6608,
-          "passed": true
-        },
-        {
           "check": "Fairness: worst project recall gap (groovy)",
           "value": 0.1656,
           "limit": 0.25,
@@ -159,24 +113,6 @@
       "check": "Recall >= min",
       "value": 0.7946,
       "limit": 0.6,
-      "passed": true
-    },
-    {
-      "check": "No regression vs champion (pr_auc)",
-      "value": 0.8366,
-      "limit": 0.829,
-      "passed": true
-    },
-    {
-      "check": "No regression vs champion (roc_auc)",
-      "value": 0.8907,
-      "limit": 0.8792,
-      "passed": true
-    },
-    {
-      "check": "No regression vs champion (f1)",
-      "value": 0.6722,
-      "limit": 0.6608,
       "passed": true
     },
     {
@@ -303,7 +239,7 @@
   ],
   "promoted": {
     "name": "iter3_gradient_boosting_tuned",
-    "run_id": "d6f10e7eb5c54d32ad20bd4ee6844ad3",
+    "run_id": "938528d4068d42d5b33b5552ee50a234",
     "threshold": 0.61,
     "per_project_thresholds": true,
     "test_metrics": {
@@ -318,8 +254,12 @@
       "effort_recall_20": 0.2784
     },
     "evaluated_on": "test_2017",
-    "promoted_at": "2026-12-09T02:38:24+00:00",
+    "train_years": [
+      2003,
+      2015
+    ],
+    "promoted_at": "2026-12-09T02:40:58+00:00",
     "reason": "passed quality gate (per-project thresholds)",
-    "registry_version": 3
+    "registry_version": 1
   }
 }

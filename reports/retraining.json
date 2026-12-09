@@ -1,58 +1,12 @@
 [
   {
     "batch": "batch_2018",
-    "trigger": "RETRAIN: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050",
-    "challenger_train_rows": 70142,
-    "champion": {
-      "pr_auc": 0.7863,
-      "roc_auc": 0.8711,
-      "recall": 0.7944,
-      "f1": 0.6271
-    },
-    "challenger": {
-      "pr_auc": 0.7922,
-      "roc_auc": 0.8748,
-      "recall": 0.763,
-      "f1": 0.6321
-    },
-    "checks": [
-      {
-        "check": "PR-AUC >= min",
-        "value": 0.7922,
-        "limit": 0.45,
-        "passed": true
-      },
-      {
-        "check": "ROC-AUC >= min",
-        "value": 0.8748,
-        "limit": 0.75,
-        "passed": true
-      },
-      {
-        "check": "Recall >= min",
-        "value": 0.763,
-        "limit": 0.6,
-        "passed": true
-      },
-      {
-        "check": "Fairness: worst project recall gap (hbase)",
-        "value": 0.11,
-        "limit": 0.25,
-        "passed": true
-      },
-      {
-        "check": "Challenger PR-AUC > champion PR-AUC on new batch",
-        "value": 0.7922,
-        "limit": 0.7863,
-        "passed": true
-      }
-    ],
-    "promoted": true,
-    "action": "promoted"
+    "action": "skipped",
+    "reason": "HOLD: stable"
   },
   {
     "batch": "batch_2019",
     "action": "skipped",
-    "reason": "HOLD: data drift (3 features PSI>0.2, prediction PSI 0.0912); PR-AUC dropped 0.295; BLOCKED: labels immature (bug rate only 37% of training)"
+    "reason": "HOLD: data drift (3 features PSI>0.2, prediction PSI 0.0949); PR-AUC dropped 0.242; BLOCKED: labels immature (bug rate only 37% of training)"
   }
 ]
