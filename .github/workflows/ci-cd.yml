@@ -1,0 +1,98 @@
+# CI/CD for the risky-commit model.
+#   test      -> lint + unit/integration tests (data validation, features, API)
+#   pipeline  -> fetch DVC-versioned data, run the full DVC pipeline, quality gate, model tests
+#   build     -> Docker image with the gated champion, smoke-tested, pushed to GHCR (main only)
+#   deploy    -> optional cloud deployment (runs only when DEPLOY_TARGET is configured)
+name: ci-cd
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  PYTHON_VERSION: "3.13"
+  MLFLOW_DISABLE_AGENT_HINT: "1"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ env.PYTHON_VERSION }}", cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Lint
+        run: ruff check src serve tests scripts
+      - name: Unit and API tests
+        run: pytest -q tests/test_data_validation.py tests/test_features.py tests/test_api.py
+
+  pipeline:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ env.PYTHON_VERSION }}", cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Fetch versioned data (DVC)
+        run: dvc update data/raw/apachejit_total.csv.dvc
+      - name: Run pipeline (prepare -> train -> evaluate gate -> monitor -> retrain -> model card)
+        run: dvc repro
+      - name: Model tests on the champion
+        run: pytest -q tests/test_model.py
+      - name: Metrics summary
+        run: python scripts/ci_summary.py >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-and-reports
+          path: |
+            models/champion
+            reports
+            mlflow.db
+            mlruns
+
+  build:
+    needs: pipeline
+    runs-on: ubuntu-latest
+    permissions: {contents: read, packages: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: model-and-reports}
+      - name: Build image
+        run: docker build -t risky-commit-api:${{ github.sha }} .
+      - name: Smoke test the container
+        run: |
+          docker run -d -p 8000:8000 --name api risky-commit-api:${{ github.sha }}
+          for i in $(seq 1 20); do curl -sf localhost:8000/health && break; sleep 2; done
+          curl -sf -X POST localhost:8000/predict -H 'content-type: application/json' \
+            -d '{"project":"apache/kafka","author_date":1546300800,"la":420,"ld":35,"nf":9}'
+      - name: Push to GitHub Container Registry
+        if: github.ref == 'refs/heads/main'
+        run: |
+          IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:${{ github.sha }}
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker tag risky-commit-api:${{ github.sha }} $IMAGE
+          docker tag risky-commit-api:${{ github.sha }} ghcr.io/${GITHUB_REPOSITORY,,}:latest
+          docker push $IMAGE && docker push ghcr.io/${GITHUB_REPOSITORY,,}:latest
+
+  deploy:
+    # Cloud deployment of the same image. Set repository variable DEPLOY_TARGET=azure
+    # and the AZURE_* secrets to enable it (Azure Container Apps scales replicas 0..N).
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.DEPLOY_TARGET == 'azure'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: azure/login@v2
+        with: {creds: "${{ secrets.AZURE_CREDENTIALS }}"}
+      - name: Deploy to Azure Container Apps
+        run: |
+          az containerapp up --name risky-commit-api \
+            --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
+            --image ghcr.io/${GITHUB_REPOSITORY,,}:${{ github.sha }} \
+            --ingress external --target-port 8000
+          az containerapp update --name risky-commit-api --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
+            --min-replicas 0 --max-replicas 3

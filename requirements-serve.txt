@@ -1,0 +1,11 @@
+# Minimal runtime for the scoring API (what goes into the Docker image).
+# Versions are pinned to match training exactly: a pickled scikit-learn model
+# must be loaded with the same scikit-learn version that produced it.
+scikit-learn==1.9.1
+pandas==3.0.5
+numpy==2.5.3
+joblib==1.6.0
+fastapi==0.166.0
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+PyYAML==6.0.3

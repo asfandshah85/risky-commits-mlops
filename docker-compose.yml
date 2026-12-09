@@ -1,0 +1,32 @@
+# Local "production-like" deployment:
+#   gateway (nginx load balancer) -> N stateless API replicas
+#   mlflow  (experiment tracking + model registry UI)
+#
+#   docker compose up --build              # 1 API replica
+#   docker compose up --build --scale api=3   # horizontal scaling
+services:
+  api:
+    build: .
+    image: risky-commit-api:latest
+    environment:
+      - PREDICTION_LOG=/app/logs/predictions.jsonl
+    volumes:
+      - ./logs:/app/logs          # predictions are logged for drift monitoring
+    expose: ["8000"]
+    restart: unless-stopped
+
+  gateway:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports: ["8080:80"]
+    depends_on: [api]
+
+  mlflow:
+    image: python:3.13-slim
+    command: sh -c "pip install -q mlflow==3.18.0 && mlflow server --backend-store-uri sqlite:////mlflow/mlflow.db --default-artifact-root /mlflow/mlruns --host 0.0.0.0 --port 5000"
+    volumes:
+      - ./mlflow.db:/mlflow/mlflow.db
+      - ./mlruns:/mlflow/mlruns
+    ports: ["5000:5000"]
+    profiles: ["tracking"]

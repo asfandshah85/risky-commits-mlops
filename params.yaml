@@ -1,0 +1,60 @@
+# Single source of truth for the pipeline. Changing a value here and running
+# `dvc repro` re-runs only the stages that depend on it.
+
+data:
+  raw_path: data/raw/apachejit_total.csv
+  # Projects whose labels failed validation in CW1 (0% bug rate is not credible)
+  excluded_projects: [apache/hadoop]
+  # Time-based split (by commit year). Train on the past, predict the future.
+  train_years: [2003, 2015]
+  valid_years: [2016, 2016]     # used for model selection and threshold tuning
+  test_years: [2017, 2017]      # held-out quality gate
+  # Later years arrive as "production" batches for monitoring and retraining
+  monitor_batches: [2018, 2019]
+
+features:
+  numeric: [la, ld, nf, nd, ns, ent, ndev, age, nuc, aexp, arexp, asexp]
+  cap_quantile: 0.99
+  skew_threshold: 1.0
+
+train:
+  random_state: 42
+  # Each entry is one iteration of the pipeline, logged as its own MLflow run.
+  iterations:
+    - name: iter1_logreg_baseline
+      model: logistic_regression
+      params: {C: 1.0, max_iter: 2000, class_weight: balanced}
+    - name: iter2_gradient_boosting
+      model: hist_gradient_boosting
+      params: {learning_rate: 0.1, max_iter: 200, max_leaf_nodes: 31, class_weight: balanced}
+    - name: iter3_gradient_boosting_tuned
+      model: hist_gradient_boosting
+      params: {learning_rate: 0.05, max_iter: 500, max_leaf_nodes: 63, min_samples_leaf: 40,
+               l2_regularization: 1.0, class_weight: balanced, early_stopping: true}
+  # The decision threshold is tuned on the validation year to maximise F1
+  selection_metric: pr_auc
+
+gate:
+  # Absolute minimums a model must reach on the test year to be deployable
+  min_pr_auc: 0.45
+  min_roc_auc: 0.75
+  min_recall: 0.60
+  # A challenger may not be worse than the current champion by more than this
+  max_regression: 0.01
+  # Fairness: recall of any project with >= min_rows test rows may not trail the overall recall by more than this
+  max_project_recall_gap: 0.25
+  fairness_min_rows: 200
+
+monitor:
+  psi_warning: 0.10
+  psi_alert: 0.20
+  # Retrain if this many features drift above psi_alert, or PR-AUC drops this much
+  min_drifted_features: 3
+  max_pr_auc_drop: 0.05
+  # Label maturity: bugs take time to be found (label latency), so batches whose
+  # bug rate falls below this fraction of the training bug rate are not used to retrain
+  min_label_maturity: 0.6
+
+mlflow:
+  experiment: risky-commits
+  registered_model: risky-commit-classifier

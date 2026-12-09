@@ -1,0 +1,6 @@
+line-length = 145
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E402"]   # matplotlib.use("Agg") must run before pyplot is imported

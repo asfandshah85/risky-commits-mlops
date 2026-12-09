@@ -1,0 +1,14 @@
+{
+  "rows": 106674,
+  "duplicate_commit_ids": 0,
+  "non_numeric_cells": 0,
+  "negative_values": 0,
+  "impossible_entropy": 0,
+  "max_missing_fraction": 0.0,
+  "passed": true,
+  "errors": [],
+  "rows_in": 106674,
+  "year_mismatch_fixed": 1314,
+  "excluded_rows": 11964,
+  "rows_out": 94710
+}

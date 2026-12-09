@@ -1,0 +1,35 @@
+# Scheduled monitoring: re-checks drift and performance every Monday and
+# retrains automatically when the monitor says RETRAIN (and labels are mature).
+# A promoted challenger is proposed as a pull request, so a human approves the
+# change before the ci-cd workflow redeploys it (governance: human in the loop).
+name: monitor-and-retrain
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions: {contents: write, pull-requests: write}
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    env: {MLFLOW_DISABLE_AGENT_HINT: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: dvc update data/raw/apachejit_total.csv.dvc
+      - name: Monitor, retrain if needed, refresh model card
+        run: dvc repro --force monitor retrain model_card
+      - run: python scripts/ci_summary.py >> "$GITHUB_STEP_SUMMARY"
+      - name: Propose new champion
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: auto/retrain
+          title: "Automatic retrain: new champion proposed by monitoring"
+          body-path: reports/model_card.md
+          add-paths: |
+            models/champion
+            reports

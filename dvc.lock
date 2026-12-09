@@ -1,0 +1,249 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+    - path: data/raw/apachejit_total.csv
+      hash: md5
+      md5: 98e102741020b3b13798d1e10a350689
+      size: 16467692
+    - path: src/data_validation.py
+      hash: md5
+      md5: 0f99c5d6e20742f634884ac975dda08a
+      size: 3338
+    - path: src/prepare.py
+      hash: md5
+      md5: e4562f65387e93ce34fd3b7ce07daa34
+      size: 2494
+    params:
+      params.yaml:
+        data:
+          raw_path: data/raw/apachejit_total.csv
+          excluded_projects:
+          - apache/hadoop
+          train_years:
+          - 2003
+          - 2015
+          valid_years:
+          - 2016
+          - 2016
+          test_years:
+          - 2017
+          - 2017
+          monitor_batches:
+          - 2018
+          - 2019
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: e001e75b4dacd63a1d9aed3da0162d54.dir
+      size: 13841983
+      nfiles: 5
+    - path: reports/data_validation.json
+      hash: md5
+      md5: 42279814347416b9410f00515910af09
+      size: 290
+    - path: reports/splits.json
+      hash: md5
+      md5: c778e0711e684ffe649ce68801389c3c
+      size: 532
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: e001e75b4dacd63a1d9aed3da0162d54.dir
+      size: 13841983
+      nfiles: 5
+    - path: src/features.py
+      hash: md5
+      md5: 0df16d5e860ec5aa5cc20b1c85e21271
+      size: 4473
+    - path: src/metrics.py
+      hash: md5
+      md5: 28be691998abb8972df61afd6a7449e5
+      size: 1940
+    - path: src/predict.py
+      hash: md5
+      md5: 7a3fb4bf191bc042933f4c9b777b5cfb
+      size: 1632
+    - path: src/train.py
+      hash: md5
+      md5: 67337c57eaaf58603d7d47d1175413e6
+      size: 6999
+    params:
+      params.yaml:
+        features:
+          numeric:
+          - la
+          - ld
+          - nf
+          - nd
+          - ns
+          - ent
+          - ndev
+          - age
+          - nuc
+          - aexp
+          - arexp
+          - asexp
+          cap_quantile: 0.99
+          skew_threshold: 1.0
+        train:
+          random_state: 42
+          iterations:
+          - name: iter1_logreg_baseline
+            model: logistic_regression
+            params:
+              C: 1.0
+              max_iter: 2000
+              class_weight: balanced
+          - name: iter2_gradient_boosting
+            model: hist_gradient_boosting
+            params:
+              learning_rate: 0.1
+              max_iter: 200
+              max_leaf_nodes: 31
+              class_weight: balanced
+          - name: iter3_gradient_boosting_tuned
+            model: hist_gradient_boosting
+            params:
+              learning_rate: 0.05
+              max_iter: 500
+              max_leaf_nodes: 63
+              min_samples_leaf: 40
+              l2_regularization: 1.0
+              class_weight: balanced
+              early_stopping: true
+          selection_metric: pr_auc
+    outs:
+    - path: models/candidate
+      hash: md5
+      md5: 0ee2843bd14c63a02795627b984b745f.dir
+      size: 1654786
+      nfiles: 1
+    - path: reports/figures/iterations.png
+      hash: md5
+      md5: 66f8668a2cc85d188fa56d9d7ca8e4a4
+      size: 73392
+    - path: reports/train_iterations.json
+      hash: md5
+      md5: 4c341c03547ae0c759001adbc1b0e7f6
+      size: 1318
+  evaluate:
+    cmd: python -m src.evaluate --strict
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: e001e75b4dacd63a1d9aed3da0162d54.dir
+      size: 13841983
+      nfiles: 5
+    - path: models/candidate
+      hash: md5
+      md5: 143acc1f28c9b2a76459bf2858b83588.dir
+      size: 1654855
+      nfiles: 1
+    - path: src/evaluate.py
+      hash: md5
+      md5: f66eae1da4bdc68b97c2611fc5abab6a
+      size: 10687
+    params:
+      params.yaml:
+        gate:
+          min_pr_auc: 0.45
+          min_roc_auc: 0.75
+          min_recall: 0.6
+          max_regression: 0.01
+          max_project_recall_gap: 0.25
+          fairness_min_rows: 200
+    outs:
+    - path: reports/figures/confusion_matrix.png
+      hash: md5
+      md5: e9a147e5ed2bf312a656c85833e52849
+      size: 41259
+    - path: reports/figures/recall_per_project.png
+      hash: md5
+      md5: 2fb530e47c839e49ad7f43a794c936eb
+      size: 64794
+    - path: reports/gate.json
+      hash: md5
+      md5: be05c5838f547a05f029c5a729521b9b
+      size: 7251
+    - path: reports/metrics.json
+      hash: md5
+      md5: fadc1cd83a645b96202f49dd118f8e78
+      size: 205
+  monitor:
+    cmd: python -m src.monitor
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: e001e75b4dacd63a1d9aed3da0162d54.dir
+      size: 13841983
+      nfiles: 5
+    - path: models/champion
+      hash: md5
+      md5: 2534d3781c45c307e0bd42b1676ce019.dir
+      size: 1655410
+      nfiles: 2
+    - path: src/monitor.py
+      hash: md5
+      md5: 674bab209c6a3cd2ec268bc8125153c6
+      size: 7804
+    params:
+      params.yaml:
+        monitor:
+          psi_warning: 0.1
+          psi_alert: 0.2
+          min_drifted_features: 3
+          max_pr_auc_drop: 0.05
+          min_label_maturity: 0.6
+    outs:
+    - path: reports/figures/drift_psi.png
+      hash: md5
+      md5: c8f0018bfe6fc7e862c52da3641368ad
+      size: 101717
+    - path: reports/figures/performance_over_time.png
+      hash: md5
+      md5: d4ceee5f36bcc6b99521cd7e93c19f48
+      size: 68888
+    - path: reports/monitoring.json
+      hash: md5
+      md5: 12171c59ae39bba5742f327aaa3e7d6c
+      size: 1866
+  retrain:
+    cmd: python -m src.retrain
+    deps:
+    - path: reports/monitoring.json
+      hash: md5
+      md5: 12171c59ae39bba5742f327aaa3e7d6c
+      size: 1866
+    - path: src/retrain.py
+      hash: md5
+      md5: 0548da488885eaee1cdf9cbf927b7be8
+      size: 5634
+    outs:
+    - path: reports/retraining.json
+      hash: md5
+      md5: f3b1dc11ffe1bfc6c4c0b0ae40a0d8e5
+      size: 1372
+  model_card:
+    cmd: python -m src.model_card
+    deps:
+    - path: reports/gate.json
+      hash: md5
+      md5: be05c5838f547a05f029c5a729521b9b
+      size: 7251
+    - path: reports/retraining.json
+      hash: md5
+      md5: f3b1dc11ffe1bfc6c4c0b0ae40a0d8e5
+      size: 1372
+    - path: src/model_card.py
+      hash: md5
+      md5: bbf88d8c1e28df1f53a23cdbd4a98198
+      size: 4985
+    outs:
+    - path: reports/model_card.md
+      hash: md5
+      md5: c679360a9b53cb6268c476c3845bf7da
+      size: 5225

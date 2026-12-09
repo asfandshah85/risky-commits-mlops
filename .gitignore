@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+logs/
+/data/processed
+/models/candidate
+# MLflow local store (rebuilt by the pipeline; shared via the CI artifact)
+mlflow.db
+mlruns/
+mlartifacts/

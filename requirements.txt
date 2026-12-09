@@ -1,0 +1,9 @@
+# Full development / pipeline environment
+-r requirements-serve.txt
+mlflow==3.18.0
+dvc==3.67.1
+matplotlib==3.11.2
+tabulate==0.10.0
+httpx==0.29.0
+pytest==9.1.1
+ruff==0.17.6

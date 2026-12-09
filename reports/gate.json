@@ -1,0 +1,325 @@
+{
+  "candidate": "iter3_gradient_boosting_tuned",
+  "test_metrics": {
+    "roc_auc": 0.8907,
+    "pr_auc": 0.8366,
+    "precision": 0.5825,
+    "recall": 0.7946,
+    "f1": 0.6722,
+    "mcc": 0.4961,
+    "brier": 0.1417,
+    "positive_rate_predicted": 0.4353,
+    "effort_recall_20": 0.2784
+  },
+  "champion_test_metrics": {
+    "roc_auc": 0.8892,
+    "pr_auc": 0.839,
+    "precision": 0.6033,
+    "recall": 0.7553,
+    "f1": 0.6708,
+    "mcc": 0.4973,
+    "brier": 0.1353,
+    "positive_rate_predicted": 0.3995,
+    "effort_recall_20": 0.2898
+  },
+  "attempts": [
+    {
+      "strategy": "single global threshold",
+      "passed": false,
+      "checks": [
+        {
+          "check": "PR-AUC >= min",
+          "value": 0.8366,
+          "limit": 0.45,
+          "passed": true
+        },
+        {
+          "check": "ROC-AUC >= min",
+          "value": 0.8907,
+          "limit": 0.75,
+          "passed": true
+        },
+        {
+          "check": "Recall >= min",
+          "value": 0.7818,
+          "limit": 0.6,
+          "passed": true
+        },
+        {
+          "check": "No regression vs champion (pr_auc)",
+          "value": 0.8366,
+          "limit": 0.829,
+          "passed": true
+        },
+        {
+          "check": "No regression vs champion (roc_auc)",
+          "value": 0.8907,
+          "limit": 0.8792,
+          "passed": true
+        },
+        {
+          "check": "No regression vs champion (f1)",
+          "value": 0.7408,
+          "limit": 0.6608,
+          "passed": true
+        },
+        {
+          "check": "Fairness: worst project recall gap (camel)",
+          "value": 0.4148,
+          "limit": 0.25,
+          "passed": false
+        }
+      ],
+      "test_metrics": {
+        "roc_auc": 0.8907,
+        "pr_auc": 0.8366,
+        "precision": 0.7039,
+        "recall": 0.7818,
+        "f1": 0.7408,
+        "mcc": 0.6117,
+        "brier": 0.1417,
+        "positive_rate_predicted": 0.3544,
+        "effort_recall_20": 0.2784
+      }
+    },
+    {
+      "strategy": "per-project thresholds",
+      "passed": true,
+      "checks": [
+        {
+          "check": "PR-AUC >= min",
+          "value": 0.8366,
+          "limit": 0.45,
+          "passed": true
+        },
+        {
+          "check": "ROC-AUC >= min",
+          "value": 0.8907,
+          "limit": 0.75,
+          "passed": true
+        },
+        {
+          "check": "Recall >= min",
+          "value": 0.7946,
+          "limit": 0.6,
+          "passed": true
+        },
+        {
+          "check": "No regression vs champion (pr_auc)",
+          "value": 0.8366,
+          "limit": 0.829,
+          "passed": true
+        },
+        {
+          "check": "No regression vs champion (roc_auc)",
+          "value": 0.8907,
+          "limit": 0.8792,
+          "passed": true
+        },
+        {
+          "check": "No regression vs champion (f1)",
+          "value": 0.6722,
+          "limit": 0.6608,
+          "passed": true
+        },
+        {
+          "check": "Fairness: worst project recall gap (groovy)",
+          "value": 0.1656,
+          "limit": 0.25,
+          "passed": true
+        }
+      ],
+      "test_metrics": {
+        "roc_auc": 0.8907,
+        "pr_auc": 0.8366,
+        "precision": 0.5825,
+        "recall": 0.7946,
+        "f1": 0.6722,
+        "mcc": 0.4961,
+        "brier": 0.1417,
+        "positive_rate_predicted": 0.4353,
+        "effort_recall_20": 0.2784
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "PR-AUC >= min",
+      "value": 0.8366,
+      "limit": 0.45,
+      "passed": true
+    },
+    {
+      "check": "ROC-AUC >= min",
+      "value": 0.8907,
+      "limit": 0.75,
+      "passed": true
+    },
+    {
+      "check": "Recall >= min",
+      "value": 0.7946,
+      "limit": 0.6,
+      "passed": true
+    },
+    {
+      "check": "No regression vs champion (pr_auc)",
+      "value": 0.8366,
+      "limit": 0.829,
+      "passed": true
+    },
+    {
+      "check": "No regression vs champion (roc_auc)",
+      "value": 0.8907,
+      "limit": 0.8792,
+      "passed": true
+    },
+    {
+      "check": "No regression vs champion (f1)",
+      "value": 0.6722,
+      "limit": 0.6608,
+      "passed": true
+    },
+    {
+      "check": "Fairness: worst project recall gap (groovy)",
+      "value": 0.1656,
+      "limit": 0.25,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "per_project": [
+    {
+      "project": "camel",
+      "rows": 2132,
+      "bug_rate": 0.092,
+      "recall": 0.791,
+      "false_alarm_rate": 0.421,
+      "eligible": true
+    },
+    {
+      "project": "ignite",
+      "rows": 1653,
+      "bug_rate": 0.29,
+      "recall": 0.76,
+      "false_alarm_rate": 0.139,
+      "eligible": true
+    },
+    {
+      "project": "flink",
+      "rows": 1198,
+      "bug_rate": 0.39,
+      "recall": 0.754,
+      "false_alarm_rate": 0.218,
+      "eligible": true
+    },
+    {
+      "project": "hbase",
+      "rows": 856,
+      "bug_rate": 0.346,
+      "recall": 0.828,
+      "false_alarm_rate": 0.266,
+      "eligible": true
+    },
+    {
+      "project": "hive",
+      "rows": 843,
+      "bug_rate": 0.588,
+      "recall": 0.806,
+      "false_alarm_rate": 0.159,
+      "eligible": true
+    },
+    {
+      "project": "kafka",
+      "rows": 637,
+      "bug_rate": 0.554,
+      "recall": 0.861,
+      "false_alarm_rate": 0.215,
+      "eligible": true
+    },
+    {
+      "project": "groovy",
+      "rows": 411,
+      "bug_rate": 0.085,
+      "recall": 0.629,
+      "false_alarm_rate": 0.125,
+      "eligible": true
+    },
+    {
+      "project": "cassandra",
+      "rows": 276,
+      "bug_rate": 0.337,
+      "recall": 0.839,
+      "false_alarm_rate": 0.153,
+      "eligible": true
+    },
+    {
+      "project": "zeppelin",
+      "rows": 224,
+      "bug_rate": 0.54,
+      "recall": 0.81,
+      "false_alarm_rate": 0.243,
+      "eligible": true
+    },
+    {
+      "project": "spark",
+      "rows": 187,
+      "bug_rate": 0.433,
+      "recall": 0.815,
+      "false_alarm_rate": 0.358,
+      "eligible": false
+    },
+    {
+      "project": "hadoop-hdfs",
+      "rows": 182,
+      "bug_rate": 0.83,
+      "recall": 0.748,
+      "false_alarm_rate": 0.032,
+      "eligible": false
+    },
+    {
+      "project": "activemq",
+      "rows": 113,
+      "bug_rate": 0.071,
+      "recall": 1.0,
+      "false_alarm_rate": 0.419,
+      "eligible": false
+    },
+    {
+      "project": "zookeeper",
+      "rows": 39,
+      "bug_rate": 0.359,
+      "recall": 0.786,
+      "false_alarm_rate": 0.16,
+      "eligible": false
+    },
+    {
+      "project": "hadoop-mapreduce",
+      "rows": 8,
+      "bug_rate": 0.625,
+      "recall": 1.0,
+      "false_alarm_rate": 0.667,
+      "eligible": false
+    }
+  ],
+  "promoted": {
+    "name": "iter3_gradient_boosting_tuned",
+    "run_id": "d6f10e7eb5c54d32ad20bd4ee6844ad3",
+    "threshold": 0.61,
+    "per_project_thresholds": true,
+    "test_metrics": {
+      "roc_auc": 0.8907,
+      "pr_auc": 0.8366,
+      "precision": 0.5825,
+      "recall": 0.7946,
+      "f1": 0.6722,
+      "mcc": 0.4961,
+      "brier": 0.1417,
+      "positive_rate_predicted": 0.4353,
+      "effort_recall_20": 0.2784
+    },
+    "evaluated_on": "test_2017",
+    "promoted_at": "2026-12-09T02:38:24+00:00",
+    "reason": "passed quality gate (per-project thresholds)",
+    "registry_version": 3
+  }
+}

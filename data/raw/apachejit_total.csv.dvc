@@ -1,0 +1,13 @@
+md5: 57443b00b26384ae20afd71e47424e33
+frozen: true
+deps:
+- checksum: '"f4185bf41cca19b8e4adf5d99c18eb5b0b4962cedcd2debf285a92e0ab008d8c"'
+  size: 16467692
+  hash: md5
+  path: 
+    https://raw.githubusercontent.com/hosseinkshvrz/apachejit/master/dataset/apachejit_total.csv
+outs:
+- md5: 98e102741020b3b13798d1e10a350689
+  size: 16467692
+  hash: md5
+  path: apachejit_total.csv
