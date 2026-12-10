@@ -183,7 +183,7 @@ stages:
       nfiles: 5
     - path: models/champion
       hash: md5
-      md5: 57f34868b4ffbbf61530894a8a3cfcc6.dir
+      md5: 837b0b44e6cc01f739efaf4a863073aa.dir
       size: 1655530
       nfiles: 2
     - path: src/monitor.py
@@ -232,7 +232,7 @@ stages:
     deps:
     - path: reports/gate.json
       hash: md5
-      md5: 88644b881f80af7e3e68978bec37ed29
+      md5: 5c671680745300c26807526b3d67ccd9
       size: 6017
     - path: reports/retraining.json
       hash: md5
@@ -245,5 +245,5 @@ stages:
     outs:
     - path: reports/model_card.md
       hash: md5
-      md5: edf5e65d3bc6c926b8aa21c6a994290c
+      md5: 8b4395e58c65b86afec5064a6ea4c0b2
       size: 4865
