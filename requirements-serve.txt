@@ -9,3 +9,5 @@ fastapi==0.166.0
 uvicorn[standard]==0.54.0
 pydantic==2.13.5
 PyYAML==6.0.3
+# pandas 3 stores text as pyarrow-backed strings, so the pickled model needs pyarrow to load
+pyarrow==26.0.1

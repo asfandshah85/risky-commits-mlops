@@ -1,0 +1,19 @@
+# Keep the Docker build context small: only what serving needs is copied anyway.
+.venv/
+venv/
+.git/
+.idea/
+.dvc/cache/
+.dvc/tmp/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+data/
+mlruns/
+mlartifacts/
+mlflow.db
+logs/
+reports/figures/
+docs/
+models/candidate/
