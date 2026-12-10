@@ -12,7 +12,12 @@ REPORTS = ROOT / "reports"
 FIGURES = REPORTS / "figures"
 
 for _p in (PROCESSED, MODELS, REPORTS, FIGURES):
-    _p.mkdir(parents=True, exist_ok=True)
+    try:
+        _p.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        # The serving container runs as a non-root user and only needs the model,
+        # so it may not be allowed to create these pipeline folders. That's fine.
+        pass
 
 # Raw columns the model receives at prediction time (what a CI job can compute
 # from a commit before it is merged). commit_id/year are identifiers only.
