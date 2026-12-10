@@ -98,7 +98,9 @@ def main():
             example = train[RAW_FEATURES].head(3)
             # cloudpickle: the custom CommitPreprocessor is not supported by skops.
             # Only models produced by this pipeline are ever loaded, so this is safe here.
-            mlflow.sklearn.log_model(pipe, name="model", code_paths=[str(ROOT / "src")],
+            # No code_paths: copying src/ into the artefact fails on Windows temp folders,
+            # and the model is loaded from inside this project, where src/ is importable.
+            mlflow.sklearn.log_model(pipe, name="model",
                                      serialization_format="cloudpickle",
                                      signature=infer_signature(example, pipe.predict_proba(example)[:, 1]),
                                      input_example=example)
