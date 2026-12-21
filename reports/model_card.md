@@ -1,13 +1,13 @@
 # Model card: risky-commit-classifier
-_Generated 2026-12-10 02:19 UTC by `src/model_card.py`._
+_Generated 2026-12-21 15:04 UTC by `src/model_card.py`._
 
 ## Intended use
 Scores each commit/pull request for the risk of introducing a bug, so CI/CD can route risky changes to extra review or testing before merge. It supports reviewers; it must not block merges on its own or be used to rate individual developers.
 
 ## Current champion
-- Model: `iter3_gradient_boosting_tuned+retrain_2018` (MLflow run `914318f0ec654e9a8cdcb28994c134e6`, registry version 2)
+- Model: `iter3_gradient_boosting_tuned+retrain_2018` (MLflow run `5dfb974830894785b80b110361a32959`, registry version 2)
 - Decision rule: global threshold 0.74 with per-project thresholds
-- Promoted: 2026-12-10T02:17:30+00:00 - automatic retrain: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050
+- Promoted: 2026-12-21T15:04:30+00:00 - automatic retrain: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050
 - Evaluated on `batch_2018`: PR-AUC 0.7922, ROC-AUC 0.8748, recall 0.763, precision 0.5395, F1 0.6321
 
 ## Data and lineage
@@ -29,8 +29,8 @@ Scores each commit/pull request for the risk of introducing a bug, so CI/CD can 
 Selected automatically by `pr_auc`: **iter3_gradient_boosting_tuned**.
 
 ## Quality gate (test 2017)
-- single global threshold: FAILED - PR-AUC >= min ok; ROC-AUC >= min ok; Recall >= min ok; Fairness: worst project recall gap (camel) FAIL
-- per-project thresholds: PASSED - PR-AUC >= min ok; ROC-AUC >= min ok; Recall >= min ok; Fairness: worst project recall gap (groovy) ok
+- single global threshold: FAILED - PR-AUC >= min ok; ROC-AUC >= min ok; Recall >= min ok; No regression vs champion (pr_auc) ok; No regression vs champion (roc_auc) ok; No regression vs champion (f1) ok; Fairness: worst project recall gap (camel) FAIL
+- per-project thresholds: PASSED - PR-AUC >= min ok; ROC-AUC >= min ok; Recall >= min ok; No regression vs champion (pr_auc) ok; No regression vs champion (roc_auc) ok; No regression vs champion (f1) ok; Fairness: worst project recall gap (groovy) ok
 
 ### Fairness across projects
 | Project | Rows | Bug rate | Recall | False alarm rate |
@@ -63,6 +63,8 @@ Selected automatically by `pr_auc`: **iter3_gradient_boosting_tuned**.
 |:--------------------------|:-------------------------------------------|:---------------------------------|-------------------:|:---------------|---------:|---------:|:-----------------------------------------------------------------------------------------------|
 | 2026-12-10T01:30:07+00:00 | iter3_gradient_boosting_tuned              | c0752e7c85ff49a680cb45dafe62bc6b |                  1 | test_2017      |   0.8366 |   0.7946 | passed quality gate (per-project thresholds)                                                   |
 | 2026-12-10T02:17:30+00:00 | iter3_gradient_boosting_tuned+retrain_2018 | 914318f0ec654e9a8cdcb28994c134e6 |                  2 | batch_2018     |   0.7922 |   0.763  | automatic retrain: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050 |
+| 2026-12-21T15:04:16+00:00 | iter3_gradient_boosting_tuned              | c74a50fea4d945a8985ba4d5a08ab616 |                  1 | test_2017      |   0.8366 |   0.7946 | passed quality gate (per-project thresholds)                                                   |
+| 2026-12-21T15:04:30+00:00 | iter3_gradient_boosting_tuned+retrain_2018 | 5dfb974830894785b80b110361a32959 |                  2 | batch_2018     |   0.7922 |   0.763  | automatic retrain: data drift (3 features PSI>0.2, prediction PSI 0.042); PR-AUC dropped 0.050 |
 
 ## Known limitations
 - Labels come from the SZZ algorithm, which is noisy and biased towards large commits.
